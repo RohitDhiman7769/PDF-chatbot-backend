@@ -13,7 +13,7 @@ if INDEX_NAME not in pc.list_indexes().names():
     pc.create_index(
         name=INDEX_NAME,
         dimension=384,
-        metric="cosine",
+        metric="cosine", # Cosine similarity
         spec={"serverless": {"cloud": "aws", "region": "us-east-1"}}
     )
 

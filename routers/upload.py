@@ -37,13 +37,6 @@ async def uploadPdf(file: UploadFile = File(...)):
     # Step 1: extract text
     text = extract_text_from_pdf(filepath)
 
-    # Try to get pages count using PdfReader (pypdf)
-    try:
-        reader = PdfReader(filepath)
-        pages = len(reader.pages)
-    except Exception:
-        pages = None
-
     # Step 2: split text
     chunks = split_text(text)
 
